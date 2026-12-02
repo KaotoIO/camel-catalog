@@ -43,7 +43,7 @@ const CATALOGS = {
   XSLT: ['3.0'],
 };
 
-const KAMELETS_VERSION = '4.22.2';
+const KAMELETS_VERSION = '4.23.0';
 
 const CAMEL_CLI_VERSION = '4.22.2';
 
