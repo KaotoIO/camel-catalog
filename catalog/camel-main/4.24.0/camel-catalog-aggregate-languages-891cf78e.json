@@ -82,7 +82,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -113,7 +113,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -246,7 +246,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -292,7 +292,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -373,7 +373,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -399,7 +399,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -493,7 +493,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -524,7 +524,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -605,7 +605,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -631,7 +631,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -738,7 +738,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -774,7 +774,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -868,7 +868,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -899,7 +899,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -1023,7 +1023,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -1066,7 +1066,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -1173,7 +1173,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -1209,7 +1209,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -1303,7 +1303,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -1334,7 +1334,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -1534,7 +1534,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -1585,13 +1585,7 @@
 					"type" : "string",
 					"title" : "Option",
 					"description" : "To configure additional options on JSONPath. Multiple values can be separated by comma.",
-					"enum" : [
-						"DEFAULT_PATH_LEAF_TO_NULL",
-						"ALWAYS_RETURN_LIST",
-						"AS_PATH_LIST",
-						"SUPPRESS_EXCEPTIONS",
-						"REQUIRE_PROPERTIES"
-					]
+					"pattern" : "^\\s*(DEFAULT_PATH_LEAF_TO_NULL|ALWAYS_RETURN_LIST|AS_PATH_LIST|SUPPRESS_EXCEPTIONS|REQUIRE_PROPERTIES)\\s*(,\\s*(DEFAULT_PATH_LEAF_TO_NULL|ALWAYS_RETURN_LIST|AS_PATH_LIST|SUPPRESS_EXCEPTIONS|REQUIRE_PROPERTIES)\\s*)*$"
 				},
 				"source" : {
 					"type" : "string",
@@ -1612,7 +1606,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -1705,7 +1699,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -1732,7 +1726,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				},
 				"trim" : {
@@ -1892,7 +1886,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -1922,7 +1916,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				},
 				"resultType" : {
@@ -2042,7 +2036,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -2073,137 +2067,12 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
 			"title" : "MVEL",
 			"description" : "Evaluates a MVEL template",
-			"required" : [
-				"expression"
-			]
-		}
-	},
-	"ognl" : {
-		"model" : {
-			"kind" : "model",
-			"name" : "ognl",
-			"title" : "OGNL",
-			"description" : "Evaluates an OGNL expression (Apache Commons OGNL)",
-			"deprecated" : true,
-			"firstVersion" : "1.1.0",
-			"label" : "language,java",
-			"javaType" : "org.apache.camel.model.language.OgnlExpression",
-			"supportLevel" : "Stable",
-			"abstract" : false,
-			"input" : false,
-			"output" : false
-		},
-		"properties" : {
-			"id" : {
-				"index" : 0,
-				"kind" : "attribute",
-				"displayName" : "Id",
-				"group" : "common",
-				"required" : false,
-				"type" : "string",
-				"javaType" : "java.lang.String",
-				"deprecated" : false,
-				"autowired" : false,
-				"secret" : false,
-				"description" : "The id of this node."
-			},
-			"expression" : {
-				"index" : 1,
-				"kind" : "value",
-				"displayName" : "Expression",
-				"group" : "common",
-				"required" : true,
-				"type" : "string",
-				"javaType" : "java.lang.String",
-				"deprecated" : false,
-				"autowired" : false,
-				"secret" : false,
-				"description" : "The expression value in your chosen language syntax."
-			},
-			"resultType" : {
-				"index" : 2,
-				"kind" : "attribute",
-				"displayName" : "Result Type",
-				"group" : "common",
-				"required" : false,
-				"type" : "string",
-				"javaType" : "java.lang.String",
-				"deprecated" : false,
-				"autowired" : false,
-				"secret" : false,
-				"description" : "The class of the result type (type from output)."
-			},
-			"trim" : {
-				"index" : 3,
-				"kind" : "attribute",
-				"displayName" : "Trim",
-				"group" : "advanced",
-				"label" : "advanced",
-				"required" : false,
-				"type" : "boolean",
-				"javaType" : "java.lang.Boolean",
-				"deprecated" : false,
-				"autowired" : false,
-				"secret" : false,
-				"defaultValue" : true,
-				"description" : "Whether to trim the source code to remove leading and trailing whitespaces and line breaks."
-			},
-			"resolveResource" : {
-				"index" : 4,
-				"kind" : "attribute",
-				"displayName" : "Resolve Resource",
-				"group" : "advanced",
-				"label" : "advanced",
-				"required" : false,
-				"type" : "boolean",
-				"javaType" : "java.lang.Boolean",
-				"deprecated" : false,
-				"autowired" : false,
-				"secret" : false,
-				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
-			}
-		},
-		"propertiesSchema" : {
-			"type" : "object",
-			"additionalProperties" : false,
-			"properties" : {
-				"id" : {
-					"type" : "string",
-					"title" : "Id",
-					"description" : "The id of this node."
-				},
-				"expression" : {
-					"type" : "string",
-					"title" : "Expression",
-					"description" : "The expression value in your chosen language syntax."
-				},
-				"resultType" : {
-					"type" : "string",
-					"title" : "Result Type",
-					"description" : "The class of the result type (type from output)."
-				},
-				"trim" : {
-					"type" : "boolean",
-					"title" : "Trim",
-					"description" : "Whether to trim the source code to remove leading and trailing whitespaces and line breaks.",
-					"default" : true
-				},
-				"resolveResource" : {
-					"type" : "boolean",
-					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
-					"default" : false
-				}
-			},
-			"title" : "OGNL",
-			"description" : "Evaluates an OGNL expression (Apache Commons OGNL)",
 			"required" : [
 				"expression"
 			]
@@ -2292,7 +2161,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -2323,7 +2192,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -2417,7 +2286,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -2448,7 +2317,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -2542,7 +2411,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -2573,7 +2442,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -2667,7 +2536,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -2698,7 +2567,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -2835,7 +2704,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -2884,7 +2753,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -2978,7 +2847,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -3009,7 +2878,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -3229,7 +3098,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -3309,7 +3178,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -3390,7 +3259,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -3416,7 +3285,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -3424,150 +3293,6 @@
 			"description" : "Gets a variable",
 			"required" : [
 				"expression"
-			]
-		}
-	},
-	"wasm" : {
-		"model" : {
-			"kind" : "model",
-			"name" : "wasm",
-			"title" : "Wasm",
-			"description" : "Call a wasm (web assembly) function",
-			"deprecated" : false,
-			"firstVersion" : "4.5.0",
-			"label" : "language",
-			"javaType" : "org.apache.camel.model.language.WasmExpression",
-			"supportLevel" : "Stable",
-			"abstract" : false,
-			"input" : false,
-			"output" : false
-		},
-		"properties" : {
-			"id" : {
-				"index" : 0,
-				"kind" : "attribute",
-				"displayName" : "Id",
-				"group" : "common",
-				"required" : false,
-				"type" : "string",
-				"javaType" : "java.lang.String",
-				"deprecated" : false,
-				"autowired" : false,
-				"secret" : false,
-				"description" : "The id of this node."
-			},
-			"expression" : {
-				"index" : 1,
-				"kind" : "value",
-				"displayName" : "Expression",
-				"group" : "common",
-				"required" : true,
-				"type" : "string",
-				"javaType" : "java.lang.String",
-				"deprecated" : false,
-				"autowired" : false,
-				"secret" : false,
-				"description" : "The expression value in your chosen language syntax."
-			},
-			"module" : {
-				"index" : 2,
-				"kind" : "attribute",
-				"displayName" : "Module",
-				"group" : "common",
-				"required" : true,
-				"type" : "string",
-				"javaType" : "java.lang.String",
-				"deprecated" : false,
-				"autowired" : false,
-				"secret" : false,
-				"description" : "Set the module (the distributable, loadable, and executable unit of code in WebAssembly) resource that provides the expression function."
-			},
-			"resultType" : {
-				"index" : 3,
-				"kind" : "attribute",
-				"displayName" : "Result Type",
-				"group" : "common",
-				"required" : false,
-				"type" : "string",
-				"javaType" : "java.lang.String",
-				"deprecated" : false,
-				"autowired" : false,
-				"secret" : false,
-				"description" : "The class of the result type (type from output)."
-			},
-			"trim" : {
-				"index" : 4,
-				"kind" : "attribute",
-				"displayName" : "Trim",
-				"group" : "advanced",
-				"label" : "advanced",
-				"required" : false,
-				"type" : "boolean",
-				"javaType" : "java.lang.Boolean",
-				"deprecated" : false,
-				"autowired" : false,
-				"secret" : false,
-				"defaultValue" : true,
-				"description" : "Whether to trim the source code to remove leading and trailing whitespaces and line breaks."
-			},
-			"resolveResource" : {
-				"index" : 5,
-				"kind" : "attribute",
-				"displayName" : "Resolve Resource",
-				"group" : "advanced",
-				"label" : "advanced",
-				"required" : false,
-				"type" : "boolean",
-				"javaType" : "java.lang.Boolean",
-				"deprecated" : false,
-				"autowired" : false,
-				"secret" : false,
-				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
-			}
-		},
-		"propertiesSchema" : {
-			"type" : "object",
-			"additionalProperties" : false,
-			"properties" : {
-				"id" : {
-					"type" : "string",
-					"title" : "Id",
-					"description" : "The id of this node."
-				},
-				"expression" : {
-					"type" : "string",
-					"title" : "Expression",
-					"description" : "The expression value in your chosen language syntax."
-				},
-				"module" : {
-					"type" : "string",
-					"title" : "Module",
-					"description" : "Set the module (the distributable, loadable, and executable unit of code in WebAssembly) resource that provides the expression function."
-				},
-				"resultType" : {
-					"type" : "string",
-					"title" : "Result Type",
-					"description" : "The class of the result type (type from output)."
-				},
-				"trim" : {
-					"type" : "boolean",
-					"title" : "Trim",
-					"description" : "Whether to trim the source code to remove leading and trailing whitespaces and line breaks.",
-					"default" : true
-				},
-				"resolveResource" : {
-					"type" : "boolean",
-					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
-					"default" : false
-				}
-			},
-			"title" : "Wasm",
-			"description" : "Call a wasm (web assembly) function",
-			"required" : [
-				"expression",
-				"module"
 			]
 		}
 	},
@@ -3750,8 +3475,22 @@
 				"secret" : false,
 				"description" : "Injects the XML Namespaces of prefix to uri mappings."
 			},
-			"namespacesRef" : {
+			"namespaceMappings" : {
 				"index" : 11,
+				"kind" : "attribute",
+				"displayName" : "Namespace Mappings",
+				"group" : "common",
+				"label" : "common",
+				"required" : false,
+				"type" : "string",
+				"javaType" : "java.lang.String",
+				"deprecated" : false,
+				"autowired" : false,
+				"secret" : false,
+				"description" : "The XML Namespaces of prefix to uri mappings in one string, such as p1=uri1,p2=uri2. The mappings are separated by commas or new lines, and the prefix and the uri by the first =. This allows to configure several namespaces from one property placeholder."
+			},
+			"namespacesRef" : {
+				"index" : 12,
 				"kind" : "attribute",
 				"displayName" : "Namespaces Ref",
 				"group" : "advanced",
@@ -3765,7 +3504,7 @@
 				"description" : "Reference to a org.apache.camel.support.builder.Namespaces bean in the registry to use for the XML Namespaces of prefix to uri mappings."
 			},
 			"source" : {
-				"index" : 12,
+				"index" : 13,
 				"kind" : "attribute",
 				"displayName" : "Source",
 				"group" : "common",
@@ -3778,7 +3517,7 @@
 				"description" : "Source to use, instead of message body. You can prefix with variable:, header:, or property: to specify kind of source. Otherwise, the source is assumed to be a variable. Use empty or null to use default source, which is the message body."
 			},
 			"resultType" : {
-				"index" : 13,
+				"index" : 14,
 				"kind" : "attribute",
 				"displayName" : "Result Type",
 				"group" : "common",
@@ -3791,7 +3530,7 @@
 				"description" : "The class of the result type (type from output)."
 			},
 			"trim" : {
-				"index" : 14,
+				"index" : 15,
 				"kind" : "attribute",
 				"displayName" : "Trim",
 				"group" : "advanced",
@@ -3806,7 +3545,7 @@
 				"description" : "Whether to trim the source code to remove leading and trailing whitespaces and line breaks."
 			},
 			"resolveResource" : {
-				"index" : 15,
+				"index" : 16,
 				"kind" : "attribute",
 				"displayName" : "Resolve Resource",
 				"group" : "advanced",
@@ -3818,7 +3557,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -3895,6 +3634,11 @@
 						"$ref" : "#/definitions/org.apache.camel.model.PropertyDefinition"
 					}
 				},
+				"namespaceMappings" : {
+					"type" : "string",
+					"title" : "Namespace Mappings",
+					"description" : "The XML Namespaces of prefix to uri mappings in one string, such as p1=uri1,p2=uri2. The mappings are separated by commas or new lines, and the prefix and the uri by the first =. This allows to configure several namespaces from one property placeholder."
+				},
 				"namespacesRef" : {
 					"type" : "string",
 					"title" : "Namespaces Ref",
@@ -3919,7 +3663,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -4024,8 +3768,22 @@
 				"secret" : false,
 				"description" : "Injects the XML Namespaces of prefix to uri mappings."
 			},
-			"namespacesRef" : {
+			"namespaceMappings" : {
 				"index" : 4,
+				"kind" : "attribute",
+				"displayName" : "Namespace Mappings",
+				"group" : "common",
+				"label" : "common",
+				"required" : false,
+				"type" : "string",
+				"javaType" : "java.lang.String",
+				"deprecated" : false,
+				"autowired" : false,
+				"secret" : false,
+				"description" : "The XML Namespaces of prefix to uri mappings in one string, such as p1=uri1,p2=uri2. The mappings are separated by commas or new lines, and the prefix and the uri by the first =. This allows to configure several namespaces from one property placeholder."
+			},
+			"namespacesRef" : {
+				"index" : 5,
 				"kind" : "attribute",
 				"displayName" : "Namespaces Ref",
 				"group" : "advanced",
@@ -4039,7 +3797,7 @@
 				"description" : "Reference to a org.apache.camel.support.builder.Namespaces bean in the registry to use for the XML Namespaces of prefix to uri mappings."
 			},
 			"source" : {
-				"index" : 5,
+				"index" : 6,
 				"kind" : "attribute",
 				"displayName" : "Source",
 				"group" : "common",
@@ -4052,7 +3810,7 @@
 				"description" : "Source to use, instead of message body. You can prefix with variable:, header:, or property: to specify kind of source. Otherwise, the source is assumed to be a variable. Use empty or null to use default source, which is the message body."
 			},
 			"resultType" : {
-				"index" : 6,
+				"index" : 7,
 				"kind" : "attribute",
 				"displayName" : "Result Type",
 				"group" : "common",
@@ -4065,7 +3823,7 @@
 				"description" : "The class of the result type (type from output)."
 			},
 			"trim" : {
-				"index" : 7,
+				"index" : 8,
 				"kind" : "attribute",
 				"displayName" : "Trim",
 				"group" : "advanced",
@@ -4080,7 +3838,7 @@
 				"description" : "Whether to trim the source code to remove leading and trailing whitespaces and line breaks."
 			},
 			"resolveResource" : {
-				"index" : 8,
+				"index" : 9,
 				"kind" : "attribute",
 				"displayName" : "Resolve Resource",
 				"group" : "advanced",
@@ -4092,7 +3850,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -4122,6 +3880,11 @@
 						"$ref" : "#/definitions/org.apache.camel.model.PropertyDefinition"
 					}
 				},
+				"namespaceMappings" : {
+					"type" : "string",
+					"title" : "Namespace Mappings",
+					"description" : "The XML Namespaces of prefix to uri mappings in one string, such as p1=uri1,p2=uri2. The mappings are separated by commas or new lines, and the prefix and the uri by the first =. This allows to configure several namespaces from one property placeholder."
+				},
 				"namespacesRef" : {
 					"type" : "string",
 					"title" : "Namespaces Ref",
@@ -4146,7 +3909,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
@@ -4270,8 +4033,22 @@
 				"secret" : false,
 				"description" : "Injects the XML Namespaces of prefix to uri mappings."
 			},
-			"namespacesRef" : {
+			"namespaceMappings" : {
 				"index" : 5,
+				"kind" : "attribute",
+				"displayName" : "Namespace Mappings",
+				"group" : "common",
+				"label" : "common",
+				"required" : false,
+				"type" : "string",
+				"javaType" : "java.lang.String",
+				"deprecated" : false,
+				"autowired" : false,
+				"secret" : false,
+				"description" : "The XML Namespaces of prefix to uri mappings in one string, such as p1=uri1,p2=uri2. The mappings are separated by commas or new lines, and the prefix and the uri by the first =. This allows to configure several namespaces from one property placeholder."
+			},
+			"namespacesRef" : {
+				"index" : 6,
 				"kind" : "attribute",
 				"displayName" : "Namespaces Ref",
 				"group" : "advanced",
@@ -4285,7 +4062,7 @@
 				"description" : "Reference to a org.apache.camel.support.builder.Namespaces bean in the registry to use for the XML Namespaces of prefix to uri mappings."
 			},
 			"source" : {
-				"index" : 6,
+				"index" : 7,
 				"kind" : "attribute",
 				"displayName" : "Source",
 				"group" : "common",
@@ -4298,7 +4075,7 @@
 				"description" : "Source to use, instead of message body. You can prefix with variable:, header:, or property: to specify kind of source. Otherwise, the source is assumed to be a variable. Use empty or null to use default source, which is the message body."
 			},
 			"resultType" : {
-				"index" : 7,
+				"index" : 8,
 				"kind" : "attribute",
 				"displayName" : "Result Type",
 				"group" : "common",
@@ -4311,7 +4088,7 @@
 				"description" : "The class of the result type (type from output)."
 			},
 			"trim" : {
-				"index" : 8,
+				"index" : 9,
 				"kind" : "attribute",
 				"displayName" : "Trim",
 				"group" : "advanced",
@@ -4326,7 +4103,7 @@
 				"description" : "Whether to trim the source code to remove leading and trailing whitespaces and line breaks."
 			},
 			"resolveResource" : {
-				"index" : 9,
+				"index" : 10,
 				"kind" : "attribute",
 				"displayName" : "Resolve Resource",
 				"group" : "advanced",
@@ -4338,7 +4115,7 @@
 				"autowired" : false,
 				"secret" : false,
 				"defaultValue" : false,
-				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
+				"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate."
 			}
 		},
 		"propertiesSchema" : {
@@ -4380,6 +4157,11 @@
 						"$ref" : "#/definitions/org.apache.camel.model.PropertyDefinition"
 					}
 				},
+				"namespaceMappings" : {
+					"type" : "string",
+					"title" : "Namespace Mappings",
+					"description" : "The XML Namespaces of prefix to uri mappings in one string, such as p1=uri1,p2=uri2. The mappings are separated by commas or new lines, and the prefix and the uri by the first =. This allows to configure several namespaces from one property placeholder."
+				},
 				"namespacesRef" : {
 					"type" : "string",
 					"title" : "Namespaces Ref",
@@ -4404,7 +4186,7 @@
 				"resolveResource" : {
 					"type" : "boolean",
 					"title" : "Resolve Resource",
-					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
+					"description" : "Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from the classpath: camel run puts the files given on the command line on the classpath and export puts them in src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the expression used as a value, not as a predicate.",
 					"default" : false
 				}
 			},
