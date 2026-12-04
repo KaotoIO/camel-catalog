@@ -1001,15 +1001,6 @@ Marshal and unmarshal OCSF (Open Cybersecurity Schema Framework) security events
       </xs:documentation>
     </xs:annotation>
   </xs:element>
-  <xs:element name="ognl" type="tns:ognlExpression">
-    <xs:annotation>
-      <xs:documentation xml:lang="en">
-<![CDATA[
-Deprecated: Evaluates an OGNL expression (Apache Commons OGNL)
-]]>
-      </xs:documentation>
-    </xs:annotation>
-  </xs:element>
   <xs:element name="onCompletion" type="tns:onCompletionDefinition">
     <xs:annotation>
       <xs:documentation xml:lang="en">
@@ -2144,15 +2135,6 @@ Gets a variable
       </xs:documentation>
     </xs:annotation>
   </xs:element>
-  <xs:element name="wasm" type="tns:wasmExpression">
-    <xs:annotation>
-      <xs:documentation xml:lang="en">
-<![CDATA[
-Call a wasm (web assembly) function
-]]>
-      </xs:documentation>
-    </xs:annotation>
-  </xs:element>
   <xs:element name="weightedLoadBalancer" type="tns:weightedLoadBalancerDefinition">
     <xs:annotation>
       <xs:documentation xml:lang="en">
@@ -2204,6 +2186,16 @@ Evaluates an XPath expression against an XML payload
       <xs:documentation xml:lang="en">
 <![CDATA[
 Evaluates an XQuery expressions against an XML payload
+]]>
+      </xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="xsdJson" type="tns:xsdJsonDataFormat">
+    <xs:annotation>
+      <xs:documentation xml:lang="en">
+<![CDATA[
+Unmarshal XML to JSON and marshal JSON to XML, driven by an XML Schema (an XSD, or the types of a WSDL), which gives the
+types, arrays, order and namespaces.
 ]]>
       </xs:documentation>
     </xs:annotation>
@@ -2784,7 +2776,6 @@ ensuring the aggregation repository is empty before shutdown. Default value: fal
       <xs:element ref="tns:language"/>
       <xs:element ref="tns:method"/>
       <xs:element ref="tns:mvel"/>
-      <xs:element ref="tns:ognl"/>
       <xs:element ref="tns:python3"/>
       <xs:element ref="tns:python"/>
       <xs:element ref="tns:quickjs"/>
@@ -2793,7 +2784,6 @@ ensuring the aggregation repository is empty before shutdown. Default value: fal
       <xs:element ref="tns:spel"/>
       <xs:element ref="tns:tokenize"/>
       <xs:element ref="tns:variable"/>
-      <xs:element ref="tns:wasm"/>
       <xs:element ref="tns:xtokenize"/>
       <xs:element ref="tns:xpath"/>
       <xs:element ref="tns:xquery"/>
@@ -2825,9 +2815,12 @@ Whether to trim the source code to remove leading and trailing whitespaces and l
             <xs:documentation xml:lang="en">
 <![CDATA[
 Whether a result of the expression that is a String starting with resource: is loaded as a resource and its content
-becomes the result, e.g. a script that returns resource:file:order.json or resource:classpath:templates/order.json (a
-name without a scheme is a classpath resource). Off by default; the resource: prefix on the expression text itself is
-always resolved. Applies to the expression used as a value, not as a predicate. Default value: false
+becomes the result, e.g. a script that returns resource:templates/order.json. The name has no scheme and is loaded from
+the classpath: camel run puts the files given on the command line on the classpath and export puts them in
+src/main/resources, so the same name works in both. A name with a scheme (file:, http: ...) or with .. fails. Let the
+route choose the name, such as a fixed folder with a name picked by the route, and do not take it straight from the
+message. Off by default; the resource: prefix on the expression text itself is always resolved. Applies to the
+expression used as a value, not as a predicate. Default value: false
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -3108,7 +3101,6 @@ Whether the script should support using Camel property placeholder syntax {{ }}.
             <xs:element ref="tns:language"/>
             <xs:element ref="tns:method"/>
             <xs:element ref="tns:mvel"/>
-            <xs:element ref="tns:ognl"/>
             <xs:element ref="tns:python3"/>
             <xs:element ref="tns:python"/>
             <xs:element ref="tns:quickjs"/>
@@ -3117,7 +3109,6 @@ Whether the script should support using Camel property placeholder syntax {{ }}.
             <xs:element ref="tns:spel"/>
             <xs:element ref="tns:tokenize"/>
             <xs:element ref="tns:variable"/>
-            <xs:element ref="tns:wasm"/>
             <xs:element ref="tns:xtokenize"/>
             <xs:element ref="tns:xpath"/>
             <xs:element ref="tns:xquery"/>
@@ -3342,7 +3333,6 @@ The exception class names (fully qualified) to catch.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -3351,7 +3341,6 @@ The exception class names (fully qualified) to catch.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -3399,7 +3388,6 @@ placeholders or simple expressions using only property placeholders are supporte
             <xs:element ref="tns:language"/>
             <xs:element ref="tns:method"/>
             <xs:element ref="tns:mvel"/>
-            <xs:element ref="tns:ognl"/>
             <xs:element ref="tns:python3"/>
             <xs:element ref="tns:python"/>
             <xs:element ref="tns:quickjs"/>
@@ -3408,7 +3396,6 @@ placeholders or simple expressions using only property placeholders are supporte
             <xs:element ref="tns:spel"/>
             <xs:element ref="tns:tokenize"/>
             <xs:element ref="tns:variable"/>
-            <xs:element ref="tns:wasm"/>
             <xs:element ref="tns:xtokenize"/>
             <xs:element ref="tns:xpath"/>
             <xs:element ref="tns:xquery"/>
@@ -4460,7 +4447,6 @@ To use a specific charset when converting.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -4469,7 +4455,6 @@ To use a specific charset when converting.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -4523,7 +4508,6 @@ To use a custom thread pool if asyncDelay has been enabled.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -4532,7 +4516,6 @@ To use a custom thread pool if asyncDelay has been enabled.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -4599,7 +4582,6 @@ restriction, useful for low-code / Kamelet deployments; by default (unset) any s
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -4608,7 +4590,6 @@ restriction, useful for low-code / Kamelet deployments; by default (unset) any s
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -5112,7 +5093,7 @@ Disables redelivery (same as setting maximum redeliveries to 0). Default value: 
             <xs:documentation xml:lang="en">
 <![CDATA[
 Sets the delay pattern for redeliveries using a pattern such as '0:1000;5:5000;10:30000' where each entry maps a
-redelivery count to a delay in milliseconds (e.g. redeliveries 0-4 use 1s delay, 5-9 use 5s, 10 use 30s).
+redelivery count to a delay in milliseconds (e.g. redeliveries 0-4 use 1s delay, 5-9 use 5s, 10+ use 30s).
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -5221,7 +5202,6 @@ The logging level to use for logging transactional rollback. Default is WARN. De
             <xs:element ref="tns:language"/>
             <xs:element ref="tns:method"/>
             <xs:element ref="tns:mvel"/>
-            <xs:element ref="tns:ognl"/>
             <xs:element ref="tns:python3"/>
             <xs:element ref="tns:python"/>
             <xs:element ref="tns:quickjs"/>
@@ -5230,7 +5210,6 @@ The logging level to use for logging transactional rollback. Default is WARN. De
             <xs:element ref="tns:spel"/>
             <xs:element ref="tns:tokenize"/>
             <xs:element ref="tns:variable"/>
-            <xs:element ref="tns:wasm"/>
             <xs:element ref="tns:xtokenize"/>
             <xs:element ref="tns:xpath"/>
             <xs:element ref="tns:xquery"/>
@@ -5478,7 +5457,6 @@ Global option value.
             <xs:element ref="tns:language"/>
             <xs:element ref="tns:method"/>
             <xs:element ref="tns:mvel"/>
-            <xs:element ref="tns:ognl"/>
             <xs:element ref="tns:python3"/>
             <xs:element ref="tns:python"/>
             <xs:element ref="tns:quickjs"/>
@@ -5487,7 +5465,6 @@ Global option value.
             <xs:element ref="tns:spel"/>
             <xs:element ref="tns:tokenize"/>
             <xs:element ref="tns:variable"/>
-            <xs:element ref="tns:wasm"/>
             <xs:element ref="tns:xtokenize"/>
             <xs:element ref="tns:xpath"/>
             <xs:element ref="tns:xquery"/>
@@ -5941,7 +5918,7 @@ After sending to the endpoint then send the message to this uri which allows to 
             <xs:documentation xml:lang="en">
 <![CDATA[
 Name of the Kamelet (templateId/routeId) to call. Options for the kamelet can be specified using uri syntax, eg
-mynamecount=4&type=gold.
+myname?count=4&type=gold.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -6250,7 +6227,7 @@ Reference to a custom SLF4J logger instance to use.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-The language to use for evaluating the log message, such as simple, groovy, or ognl.
+The language to use for evaluating the log message, such as simple or groovy.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -6278,7 +6255,6 @@ The language to use for evaluating the log message, such as simple, groovy, or o
             <xs:element ref="tns:language"/>
             <xs:element ref="tns:method"/>
             <xs:element ref="tns:mvel"/>
-            <xs:element ref="tns:ognl"/>
             <xs:element ref="tns:python3"/>
             <xs:element ref="tns:python"/>
             <xs:element ref="tns:quickjs"/>
@@ -6287,7 +6263,6 @@ The language to use for evaluating the log message, such as simple, groovy, or o
             <xs:element ref="tns:spel"/>
             <xs:element ref="tns:tokenize"/>
             <xs:element ref="tns:variable"/>
-            <xs:element ref="tns:wasm"/>
             <xs:element ref="tns:xtokenize"/>
             <xs:element ref="tns:xpath"/>
             <xs:element ref="tns:xquery"/>
@@ -6461,6 +6436,7 @@ custom logic needed before the looping executes.
             <xs:element ref="tns:univocityFixed"/>
             <xs:element ref="tns:univocityTsv"/>
             <xs:element ref="tns:xmlSecurity"/>
+            <xs:element ref="tns:xsdJson"/>
             <xs:element ref="tns:yaml"/>
             <xs:element ref="tns:zipDeflater"/>
             <xs:element ref="tns:zipFile"/>
@@ -6543,7 +6519,7 @@ Class name to use for marshal and unmarshalling.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Which Avro library to use. Default value: avroJackson
+Which Avro library to use. Default value: Jackson
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -6561,7 +6537,8 @@ Lookup and use the existing ObjectMapper with the given id when using Jackson.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Whether to lookup and use default Jackson ObjectMapper from the registry. Default value: true
+Whether to lookup and use default Jackson ObjectMapper from the registry. The registry is only searched when
+autoDiscoverObjectMapper is true as well. Default value: true
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -6627,8 +6604,7 @@ To unmarshal to a List of Map or a List of Pojo. Default value: false
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-To use custom Jackson modules com.fasterxml.jackson.databind.Module specified as a String with FQN class names. Multiple
-classes can be separated by comma.
+To use custom Jackson modules specified as a String with FQN class names. Multiple classes can be separated by comma.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -6646,8 +6622,7 @@ To use custom Jackson modules referred from the Camel registry. Multiple modules
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Set of features to enable on the Jackson com.fasterxml.jackson.databind.ObjectMapper. Multiple features can be separated
-by comma.
+Set of features to enable on the Jackson ObjectMapper. Multiple features can be separated by comma.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -6656,8 +6631,7 @@ by comma.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Set of features to disable on the Jackson com.fasterxml.jackson.databind.ObjectMapper. Multiple features can be
-separated by comma.
+Set of features to disable on the Jackson ObjectMapper. Multiple features can be separated by comma.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -6685,7 +6659,9 @@ If set then Jackson will use the Timezone when marshalling/unmarshalling.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-If set to true then Jackson will lookup for an objectMapper into the registry. Default value: false
+If set to true (and useDefaultObjectMapper is true) then Camel will look for a Jackson AvroMapper in the registry, and
+use it when there is exactly one. The options of this data format that configure the mapper, such as include,
+enableFeatures and disableFeatures, are not applied to that AvroMapper. Default value: false
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -6723,7 +6699,7 @@ When not disabled, the SchemaResolver will be looked up into the registry. Defau
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Comma-separated list of additional packages that contain trusted Avro model classes. Avro 1.12 validates classes
+Comma-separated list of additional packages that contain trusted Avro model classes. Avro 1.12+ validates classes
 resolved from schemas; Camel automatically trusts packages derived from the configured schema or instance class.
 ]]>
             </xs:documentation>
@@ -6740,7 +6716,8 @@ resolved from schemas; Camel automatically trusts packages derived from the conf
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Barcode format such as QR-Code. Default value: QR_CODE
+Barcode format such as QR-Code. MAXICODE, RSS_14, RSS_EXPANDED and UPC_EAN_EXTENSION cannot be written by marshal, as
+there is no encoder for them; unmarshal reads the format of the image. Default value: QR_CODE
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -6801,7 +6778,7 @@ The line separators to use. By default \r\n is used.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Instead of emitting and / we emit - and _ respectively. urlSafe is only applied to encode operations. Decoding
+Instead of emitting + and / we emit - and _ respectively. urlSafe is only applied to encode operations. Decoding
 seamlessly handles both modes. Default value: false
 ]]>
             </xs:documentation>
@@ -7216,6 +7193,17 @@ Whether to disable headers. Default value: false
             <xs:documentation xml:lang="en">
 <![CDATA[
 To configure the CSV headers. Multiple headers can be separated by comma.
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="headerFromMapKeys" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+When marshalling a Map, or a List of Maps, and no header is configured, whether to write a header line with the keys of
+the first Map. The keys of the first Map are then the columns of all the rows, as with the header option: a key that
+only later rows have is not written. Default value: false
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -7859,6 +7847,17 @@ attribute, and vice versa. Default value: true
     <xs:complexContent>
       <xs:extension base="tns:dataFormat">
         <xs:sequence/>
+        <xs:attribute name="maxDecompressedSize" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+Set the maximum decompressed size of the data (in bytes). The default value if not specified corresponds to 1 gigabyte.
+An IOException is thrown if the decompressed size exceeds this amount. Set to -1 to disable setting a maximum
+decompressed size. Default value: 1073741824
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
@@ -7921,7 +7920,8 @@ Whether to validate the iCal document. Default value: false
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-The j8583 configuration file to load from classpath. Default value: j8583-config.xml
+The j8583 configuration file. It is loaded from the classpath by default; use the file: or http: prefix to load it from
+somewhere else. Default value: j8583-config.xml
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8060,8 +8060,7 @@ Jackson. Default value: false
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-To use custom Jackson modules com.fasterxml.jackson.databind.Module specified as a String with FQN class names. Multiple
-classes can be separated by comma.
+To use custom Jackson modules specified as a String with FQN class names. Multiple classes can be separated by comma.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8079,11 +8078,11 @@ To use custom Jackson modules referred from the Camel registry. Multiple modules
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Set of features to enable on the Jackson com.fasterxml.jackson.databind.ObjectMapper. The features should be a name that
-matches a enum from SerializationFeature, DeserializationFeature, MapperFeature, DateTimeFeature, EnumFeature,
-JsonNodeFeature, StreamReadFeature, StreamWriteFeature, XmlReadFeature or XmlWriteFeature. Multiple features can be
-separated by comma. When using Jackson 3, a feature can be qualified with its enum class name (e.g.
-SerializationFeature.WRAP_ROOT_VALUE) to tell apart features with the same name.
+Set of features to enable on the Jackson ObjectMapper. The features should be a name that matches a enum from
+SerializationFeature, DeserializationFeature, MapperFeature, DateTimeFeature, EnumFeature, JsonNodeFeature,
+StreamReadFeature, StreamWriteFeature, XmlReadFeature or XmlWriteFeature. Multiple features can be separated by comma.
+When using Jackson 3, a feature can be qualified with its enum class name (e.g. SerializationFeature.WRAP_ROOT_VALUE) to
+tell apart features with the same name.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8092,11 +8091,11 @@ SerializationFeature.WRAP_ROOT_VALUE) to tell apart features with the same name.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Set of features to disable on the Jackson com.fasterxml.jackson.databind.ObjectMapper. The features should be a name
-that matches a enum from SerializationFeature, DeserializationFeature, MapperFeature, DateTimeFeature, EnumFeature,
-JsonNodeFeature, StreamReadFeature, StreamWriteFeature, XmlReadFeature or XmlWriteFeature. Multiple features can be
-separated by comma. When using Jackson 3, a feature can be qualified with its enum class name (e.g.
-SerializationFeature.WRAP_ROOT_VALUE) to tell apart features with the same name.
+Set of features to disable on the Jackson ObjectMapper. The features should be a name that matches a enum from
+SerializationFeature, DeserializationFeature, MapperFeature, DateTimeFeature, EnumFeature, JsonNodeFeature,
+StreamReadFeature, StreamWriteFeature, XmlReadFeature or XmlWriteFeature. Multiple features can be separated by comma.
+When using Jackson 3, a feature can be qualified with its enum class name (e.g. SerializationFeature.WRAP_ROOT_VALUE) to
+tell apart features with the same name.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8133,7 +8132,8 @@ Maximum allowed string length when deserializing (in chars or bytes, depending o
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Package name where your JAXB classes are located.
+Package name where your JAXB classes are located. The package must have an ObjectFactory class or a jaxb.index file that
+lists the classes. To use a class name instead, set contextPathIsClassName to true.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8173,7 +8173,7 @@ error will trigger JAXB to stop. There are the following three levels: 0=warning
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-To enable pretty printing output nicely formatted. Is by default false. Default value: true
+To enable pretty printing output nicely formatted. Is by default true. Default value: true
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8200,8 +8200,9 @@ Whether to ignore JAXBElement elements - only needed to be set to false in very 
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Whether marshalling must be java objects with JAXB annotations. And if not then it fails. This option can be set to
-false to relax that, such as when the data is already in XML format. Default value: false
+Whether marshalling must be java objects with JAXB annotations. By default, any other message body is written as it is,
+such as when the data is already in XML format. Set this option to true to fail with an InvalidPayloadException instead.
+Default value: false
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8228,8 +8229,9 @@ To overrule and use a specific encoding.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-To turn on marshalling XML fragment trees. This is useful when generated code does not have XmlRootElement annotation
-and you need to unmarshall only part of the tree. Default value: false
+To omit the XML declaration when marshalling, by setting the JAXB_FRAGMENT property on the JAXB marshaller. To marshal
+or unmarshal only part of the tree, or classes without the XmlRootElement annotation, use partClass and partNamespace
+instead. Default value: false
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8248,6 +8250,17 @@ Name of class used for fragment parsing.
             <xs:documentation xml:lang="en">
 <![CDATA[
 XML namespace to use for fragment parsing.
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="allowPartClassFromHeader" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+Whether the CamelJaxbPartClass and CamelJaxbPartNamespace headers are used, when set, instead of the partClass and
+partNamespace options when marshalling and unmarshalling. Enable it only when the route sets these headers itself, not
+on routes that receive them from external systems. Default value: false
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8275,7 +8288,8 @@ To use a custom xml stream writer.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-To define the location of the schema.
+To set the xsi:schemaLocation attribute in the marshalled XML. This does not validate the XML; use the schema option to
+validate.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8340,7 +8354,8 @@ Lookup and use the existing ObjectMapper with the given id when using Jackson.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Whether to lookup and use default Jackson ObjectMapper from the registry. Default value: true
+Whether to lookup and use default Jackson ObjectMapper from the registry. The registry is only searched when
+autoDiscoverObjectMapper is true as well. Default value: true
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8349,7 +8364,9 @@ Whether to lookup and use default Jackson ObjectMapper from the registry. Defaul
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-If set to true then Jackson will look for an objectMapper to use from the registry. Default value: false
+If set to true (and useDefaultObjectMapper is true) then Camel will look for a Jackson ObjectMapper in the registry, and
+use it when there is exactly one. The options of this data format that configure the mapper, such as include,
+prettyPrint, enableFeatures and disableFeatures, are not applied to that ObjectMapper. Default value: false
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8444,8 +8461,7 @@ To unmarshal to a List of Map or a List of Pojo. Default value: false
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-To use custom Jackson modules com.fasterxml.jackson.databind.Module specified as a String with FQN class names. Multiple
-classes can be separated by comma.
+To use custom Jackson modules specified as a String with FQN class names. Multiple classes can be separated by comma.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8463,9 +8479,9 @@ To use custom Jackson modules referred from the Camel registry. Multiple modules
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Set of features to enable on the Jackson com.fasterxml.jackson.databind.ObjectMapper. Multiple features can be separated
-by comma. When using Jackson 3, a feature can be qualified with its enum class name (e.g.
-SerializationFeature.WRAP_ROOT_VALUE) to tell apart features with the same name.
+Set of features to enable on the Jackson ObjectMapper. Multiple features can be separated by comma. When using Jackson
+3, a feature can be qualified with its enum class name (e.g. SerializationFeature.WRAP_ROOT_VALUE) to tell apart
+features with the same name.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8474,9 +8490,9 @@ SerializationFeature.WRAP_ROOT_VALUE) to tell apart features with the same name.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Set of features to disable on the Jackson com.fasterxml.jackson.databind.ObjectMapper. Multiple features can be
-separated by comma. When using Jackson 3, a feature can be qualified with its enum class name (e.g.
-SerializationFeature.WRAP_ROOT_VALUE) to tell apart features with the same name.
+Set of features to disable on the Jackson ObjectMapper. Multiple features can be separated by comma. When using Jackson
+3, a feature can be qualified with its enum class name (e.g. SerializationFeature.WRAP_ROOT_VALUE) to tell apart
+features with the same name.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8485,8 +8501,9 @@ SerializationFeature.WRAP_ROOT_VALUE) to tell apart features with the same name.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-If enabled then Jackson is allowed to attempt to use the CamelJacksonUnmarshalType header during the unmarshalling. This
-should only be enabled when desired to be used. Default value: false
+If enabled then Jackson, Gson or JSON-B is allowed to attempt to use the CamelJacksonUnmarshalType,
+CamelGsonUnmarshalType or CamelJsonbUnmarshallType header during the unmarshalling. This should only be enabled when
+desired to be used. Default value: false
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8522,7 +8539,7 @@ When not disabled, the SchemaResolver will be looked up into the registry. Defau
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-If set then Jackson will use the the defined Property Naming Strategy.Possible values are: LOWER_CAMEL_CASE,
+If set then Jackson will use the defined Property Naming Strategy. Possible values are: LOWER_CAMEL_CASE,
 LOWER_DOT_CASE, LOWER_CASE, KEBAB_CASE, SNAKE_CASE and UPPER_CAMEL_CASE.
 ]]>
             </xs:documentation>
@@ -8867,8 +8884,8 @@ IAIK JCE provider.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Symmetric key encryption algorithm; possible values are defined in org.bouncycastle.bcpg.SymmetricKeyAlgorithmTags. Only
-relevant for encrypting.
+Symmetric key encryption algorithm; possible values are defined in org.bouncycastle.bcpg.SymmetricKeyAlgorithmTags; for
+example 9 (= AES_256), 8 (= AES_192), 7 (= AES_128), 3 (= CAST5). Only relevant for encrypting. Default value: 9
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8887,8 +8904,8 @@ encrypting.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Signature hash algorithm; possible values are defined in org.bouncycastle.bcpg.HashAlgorithmTags. Only relevant for
-signing.
+Signature hash algorithm; possible values are defined in org.bouncycastle.bcpg.HashAlgorithmTags; for example 8 (=
+SHA256), 9 (= SHA384), 10 (= SHA512), 11 (= SHA224), 2 (= SHA1). Only relevant for signing. Default value: 8
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8946,7 +8963,8 @@ CHACHA7539 with ChaCha20-Poly1305. Default value: AES
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-The length (in bits) of the symmetric key. Default value: 128
+The length (in bits) of the symmetric key. SEED and SM4 only accept 128; GOST3412_2015 and CHACHA7539 only accept 256.
+Default value: 256
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -8994,6 +9012,28 @@ Name of class to use when unmarshalling.
             </xs:documentation>
           </xs:annotation>
         </xs:attribute>
+        <xs:attribute name="schema" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+The protobuf schema, the text of a .proto file, used instead of instanceClass with the GoogleProtobuf library: messages
+are read into and written from a com.google.protobuf.DynamicMessage, so no class generated by protoc is needed. It may
+refer to a resource, such as classpath:order.proto, file:order.proto or an http URL. This needs camel-protobuf-schema on
+the classpath.
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="messageName" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+The message type of the schema to use, such as Order, shop.Order or the nested Order.Line. By default the first message
+type of the schema.
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
         <xs:attribute name="objectMapper" type="xs:string">
           <xs:annotation>
             <xs:documentation xml:lang="en">
@@ -9007,7 +9047,8 @@ Lookup and use the existing ObjectMapper with the given id when using Jackson.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Whether to lookup and use default Jackson ObjectMapper from the registry. Default value: true
+Whether to lookup and use default Jackson ObjectMapper from the registry. The registry is only searched when
+autoDiscoverObjectMapper is true as well. Default value: true
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -9016,7 +9057,9 @@ Whether to lookup and use default Jackson ObjectMapper from the registry. Defaul
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-If set to true then Jackson will lookup for an objectMapper into the registry. Default value: false
+If set to true (and useDefaultObjectMapper is true) then Camel will look for a Jackson ProtobufMapper in the registry,
+and use it when there is exactly one. The options of this data format that configure the mapper, such as include,
+enableFeatures and disableFeatures, are not applied to that ProtobufMapper. Default value: false
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -9092,8 +9135,7 @@ To unmarshal to a List of Map or a List of Pojo. Default value: false
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-To use custom Jackson modules com.fasterxml.jackson.databind.Module specified as a String with FQN class names. Multiple
-classes can be separated by comma.
+To use custom Jackson modules specified as a String with FQN class names. Multiple classes can be separated by comma.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -9111,8 +9153,7 @@ To use custom Jackson modules referred from the Camel registry. Multiple modules
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Set of features to enable on the Jackson com.fasterxml.jackson.databind.ObjectMapper. Multiple features can be separated
-by comma.
+Set of features to enable on the Jackson ObjectMapper. Multiple features can be separated by comma.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -9121,8 +9162,7 @@ by comma.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Set of features to disable on the Jackson com.fasterxml.jackson.databind.ObjectMapper. Multiple features can be
-separated by comma.
+Set of features to disable on the Jackson ObjectMapper. Multiple features can be separated by comma.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -9429,22 +9469,13 @@ Delimiter used for tabular array rows and inline primitive arrays. Default value
             </xs:documentation>
           </xs:annotation>
         </xs:attribute>
-        <xs:attribute name="lengthMarker" type="xs:string">
-          <xs:annotation>
-            <xs:documentation xml:lang="en">
-<![CDATA[
-Whether to prefix array lengths with a hash marker so arrays render as hash-prefixed lengths instead of plain lengths.
-Default value: false
-]]>
-            </xs:documentation>
-          </xs:annotation>
-        </xs:attribute>
         <xs:attribute name="strict" type="xs:string">
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Whether to enable strict validation when unmarshalling TOON. When false, JToon uses best-effort parsing. Default value:
-true
+Whether to enable strict validation when unmarshalling TOON. When false, the decoder applies the non-strict recoveries
+of the TOON specification, such as accepting an array whose length differs from the declared length; other malformed
+TOON still fails. Default value: true
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -9777,7 +9808,7 @@ A String used as passPhrase to encrypt/decrypt content.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-A byte used as passPhrase to encrypt/decrypt content.
+A byte[] used as passPhrase to encrypt/decrypt content.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -9797,7 +9828,7 @@ encrypted/decrypted.
             <xs:documentation xml:lang="en">
 <![CDATA[
 A boolean value to specify whether the XML Element is to be encrypted or the contents of the XML Element. false =
-Element Level, true = Element Content Level. Default value: false
+Element Level, true = Element Content Level. Default value: true
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -9806,7 +9837,8 @@ Element Level, true = Element Content Level. Default value: false
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-The cipher algorithm to be used for encryption/decryption of the asymmetric key. Default value: RSA_OAEP
+The cipher algorithm to be used for encryption/decryption of the asymmetric key. When not set, marshal uses RSA_OAEP
+when the recipientKeyAlias is set, and unmarshal decrypts with the symmetric key of the passPhrase.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -9873,6 +9905,84 @@ Default value: true
             <xs:documentation xml:lang="en">
 <![CDATA[
 Refers to a Map of XML Namespaces of prefix to uri mappings.
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="xsdJsonDataFormat">
+    <xs:complexContent>
+      <xs:extension base="tns:dataFormat">
+        <xs:sequence/>
+        <xs:attribute name="schema" type="xs:string" use="required">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+The XML Schema to use: an .xsd file, or a .wsdl file whose types (every xs:schema in wsdl:types) are read. A resource
+such as classpath:orders.xsd, file:schemas/orders.wsdl or an https URL. Imports and includes are resolved relative to
+it, with the same scheme only.
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="element" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+The root element: a global element of the schema, as {namespace}name or as a local name that is unique in the schema.
+Needed to marshal (JSON to XML) unless includeRoot is enabled. On unmarshal the XML document names its root element, and
+this option only restricts it. The header CamelXsdJsonElement overrides it per message.
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="includeRoot" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+Whether the JSON holds the root element as its single field, such as {getOrder: {...}}, instead of the content of the
+root element. Default value: false
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="attributePrefix" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+A prefix for the JSON fields of XML attributes, such as _. By default attributes and child elements share the JSON
+object without a prefix.
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="textName" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+The JSON field of the text of an element with simple content and attributes, such as {currency: EUR, value: 9.95}.
+Default value: value
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="ignoreUnknown" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+Whether to skip XML elements and attributes, or JSON fields, that the schema does not declare, instead of failing.
+Default value: false
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="prettyPrint" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+Whether to indent the output, the JSON on unmarshal and the XML on marshal. Default value: false
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -10005,6 +10115,17 @@ Set whether recursive keys are allowed. Default value: false
 <![CDATA[
 Compression level to use (0-9). -1 is default compression, 0 is no compression, and 9 is the best compression. Default
 value: -1
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="maxDecompressedSize" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+Set the maximum decompressed size of the data (in bytes). The default value if not specified corresponds to 1 gigabyte.
+An IOException is thrown if the decompressed size exceeds this amount. Set to -1 to disable setting a maximum
+decompressed size. Default value: 1073741824
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -10897,7 +11018,6 @@ Timeout in millis when polling from the external service. The default value is 2
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -10906,7 +11026,6 @@ Timeout in millis when polling from the external service. The default value is 2
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -11083,7 +11202,6 @@ The property value.
       <xs:element ref="tns:language"/>
       <xs:element ref="tns:method"/>
       <xs:element ref="tns:mvel"/>
-      <xs:element ref="tns:ognl"/>
       <xs:element ref="tns:python3"/>
       <xs:element ref="tns:python"/>
       <xs:element ref="tns:quickjs"/>
@@ -11092,7 +11210,6 @@ The property value.
       <xs:element ref="tns:spel"/>
       <xs:element ref="tns:tokenize"/>
       <xs:element ref="tns:variable"/>
-      <xs:element ref="tns:wasm"/>
       <xs:element ref="tns:xtokenize"/>
       <xs:element ref="tns:xpath"/>
       <xs:element ref="tns:xquery"/>
@@ -11126,7 +11243,6 @@ The property key.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -11135,7 +11251,6 @@ The property key.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -11329,7 +11444,7 @@ Name of header to remove.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Name or pattern of headers to remove. The pattern supports exact match, wildcard (pattern ends with ), and regular
+Name or pattern of headers to remove. The pattern supports exact match, wildcard (pattern ends with *), and regular
 expression (all case-insensitive).
 ]]>
             </xs:documentation>
@@ -11339,7 +11454,8 @@ expression (all case-insensitive).
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Name or pattern of headers to not remove. You can use comma to separate multiple patterns.
+Name or pattern of headers to not remove. The pattern supports exact match, wildcard (pattern ends with *), and regular
+expression (all case-insensitive). To keep several headers, use a regular expression such as header1|header3.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -11355,7 +11471,7 @@ Name or pattern of headers to not remove. You can use comma to separate multiple
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Name or pattern of properties to remove. Supports exact match, wildcard (ending with ), and regular expression (all
+Name or pattern of properties to remove. Supports exact match, wildcard (ending with *), and regular expression (all
 case-insensitive).
 ]]>
             </xs:documentation>
@@ -11365,7 +11481,8 @@ case-insensitive).
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Name or pattern of properties to not remove. You can use comma to separate multiple patterns.
+Name or pattern of properties to not remove. Supports exact match, wildcard (ending with *), and regular expression (all
+case-insensitive). To keep several properties, use a regular expression such as prop1|prop3.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -11429,7 +11546,6 @@ Name of the variable to remove.
             <xs:element ref="tns:language"/>
             <xs:element ref="tns:method"/>
             <xs:element ref="tns:mvel"/>
-            <xs:element ref="tns:ognl"/>
             <xs:element ref="tns:python3"/>
             <xs:element ref="tns:python"/>
             <xs:element ref="tns:quickjs"/>
@@ -11438,7 +11554,6 @@ Name of the variable to remove.
             <xs:element ref="tns:spel"/>
             <xs:element ref="tns:tokenize"/>
             <xs:element ref="tns:variable"/>
-            <xs:element ref="tns:wasm"/>
             <xs:element ref="tns:xtokenize"/>
             <xs:element ref="tns:xpath"/>
             <xs:element ref="tns:xquery"/>
@@ -12132,7 +12247,6 @@ Description of the template parameter for documentation purposes.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -12141,7 +12255,6 @@ Description of the template parameter for documentation purposes.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -12388,7 +12501,6 @@ The frequency of samples as a message count, using a message-frequency approach.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -12397,7 +12509,6 @@ The frequency of samples as a message count, using a message-frequency approach.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -12440,7 +12551,6 @@ The uri of the endpoint to send to.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -12449,7 +12559,6 @@ The uri of the endpoint to send to.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -12492,7 +12601,6 @@ The new exchange pattern to use from this point forward.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -12501,7 +12609,6 @@ The new exchange pattern to use from this point forward.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -12547,7 +12654,6 @@ Otherwise a constant name will be used.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -12556,7 +12662,6 @@ Otherwise a constant name will be used.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -12593,7 +12698,6 @@ name. Otherwise a constant name will be used.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -12602,7 +12706,6 @@ name. Otherwise a constant name will be used.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -12648,7 +12751,6 @@ Otherwise a constant name will be used.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -12657,7 +12759,6 @@ Otherwise a constant name will be used.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -12694,7 +12795,6 @@ Sets a reference to lookup for the comparator to use for sorting.
             <xs:element ref="tns:language"/>
             <xs:element ref="tns:method"/>
             <xs:element ref="tns:mvel"/>
-            <xs:element ref="tns:ognl"/>
             <xs:element ref="tns:python3"/>
             <xs:element ref="tns:python"/>
             <xs:element ref="tns:quickjs"/>
@@ -12703,7 +12803,6 @@ Sets a reference to lookup for the comparator to use for sorting.
             <xs:element ref="tns:spel"/>
             <xs:element ref="tns:tokenize"/>
             <xs:element ref="tns:variable"/>
-            <xs:element ref="tns:wasm"/>
             <xs:element ref="tns:xtokenize"/>
             <xs:element ref="tns:xpath"/>
             <xs:element ref="tns:xquery"/>
@@ -13279,7 +13378,9 @@ Sets the time unit to use for keep alive time. By default SECONDS is used.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Sets the maximum number of tasks in the work queue. Use -1 or Integer.MAX_VALUE for an unbounded queue.
+Sets the maximum number of tasks in the work queue. Use 0 or -1 for no work queue: each task goes directly to a thread,
+up to maxPoolSize threads, and then the rejected policy applies. Use Integer.MAX_VALUE for an unbounded queue. For a
+scheduled thread pool, 0 or -1 means the queue is not limited.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -13359,7 +13460,8 @@ Sets the time unit for the keep alive time. By default SECONDS is used.
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
-Sets the maximum number of tasks in the work queue. Use -1 or Integer.MAX_VALUE for an unbounded queue.
+Sets the maximum number of tasks in the work queue. Use 0 or -1 for no work queue: each task goes directly to a thread,
+up to maxPoolSize threads, and then the rejected policy applies. Use Integer.MAX_VALUE for an unbounded queue.
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -13426,7 +13528,6 @@ handler. Default value: true
             <xs:element ref="tns:language"/>
             <xs:element ref="tns:method"/>
             <xs:element ref="tns:mvel"/>
-            <xs:element ref="tns:ognl"/>
             <xs:element ref="tns:python3"/>
             <xs:element ref="tns:python"/>
             <xs:element ref="tns:quickjs"/>
@@ -13435,7 +13536,6 @@ handler. Default value: true
             <xs:element ref="tns:spel"/>
             <xs:element ref="tns:tokenize"/>
             <xs:element ref="tns:variable"/>
-            <xs:element ref="tns:wasm"/>
             <xs:element ref="tns:xtokenize"/>
             <xs:element ref="tns:xpath"/>
             <xs:element ref="tns:xquery"/>
@@ -13726,7 +13826,7 @@ The maximum number of tokens that can overlap in each segment.
             </xs:documentation>
           </xs:annotation>
         </xs:attribute>
-        <xs:attribute name="modelName" type="xs:string" use="required">
+        <xs:attribute name="modelName" type="xs:string">
           <xs:annotation>
             <xs:documentation xml:lang="en">
 <![CDATA[
@@ -13911,7 +14011,6 @@ into.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -13920,7 +14019,6 @@ into.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -14063,6 +14161,7 @@ into.
             <xs:element ref="tns:univocityFixed"/>
             <xs:element ref="tns:univocityTsv"/>
             <xs:element ref="tns:xmlSecurity"/>
+            <xs:element ref="tns:xsdJson"/>
             <xs:element ref="tns:yaml"/>
             <xs:element ref="tns:zipDeflater"/>
             <xs:element ref="tns:zipFile"/>
@@ -14119,7 +14218,6 @@ Indicates whether null is allowed as value of a body to unmarshall. Default valu
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -14128,7 +14226,6 @@ Indicates whether null is allowed as value of a body to unmarshall. Default valu
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
@@ -14440,7 +14537,7 @@ reverse-proxy and networking going from HTTP to HTTPS etc. Default value: false
         <xs:documentation xml:lang="en">
 <![CDATA[
 Sets the location of the api document the REST producer will use to validate the REST uri and query parameters are valid
-accordingly to the api document.
+according to the api document.
 ]]>
         </xs:documentation>
       </xs:annotation>
@@ -14459,7 +14556,10 @@ camel-servlet where the deployed web application is deployed using a context-pat
       <xs:annotation>
         <xs:documentation xml:lang="en">
 <![CDATA[
-Sets a leading context-path the REST API will be using.
+The path, such as /api-doc, where the REST DSL serves the API documentation of the REST services, as an OpenAPI
+document. The API documentation is only served when this option is set. This requires camel-openapi-java on the
+classpath. The document is JSON by default, or YAML when the request path ends with .yaml. The path is relative to
+contextPath, when that option is set.
 ]]>
         </xs:documentation>
       </xs:annotation>
@@ -14520,7 +14620,7 @@ enabled for JSon or XML. Multiple package names can be separated by comma.
         <xs:documentation xml:lang="en">
 <![CDATA[
 Whether to skip binding on output if there is a custom HTTP error code header. This allows to build custom error
-messages that do not bind to json / xml etc, as success messages otherwise will do. Default value: false
+messages that do not bind to json / xml etc, as success messages otherwise will do. Default value: true
 ]]>
         </xs:documentation>
       </xs:annotation>
@@ -14697,7 +14797,7 @@ a parent level. Default value: off
 <![CDATA[
 Whether to skip binding on output if there is a custom HTTP error code header. This allows to build custom error
 messages that do not bind to json / xml etc, as success messages otherwise will do. This option will override what may
-be configured on a parent level. Default value: false
+be configured on a parent level. Default value: true
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -14832,6 +14932,17 @@ unmatched request handler (camel). Default value: platform
 <![CDATA[
 Used for inclusive filtering of mock data from directories. The pattern is using Ant-path style pattern. Multiple
 patterns can be specified separated by comma. Default value: classpath:camel-mock/**
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="externalReferences" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+Which external references ($ref) the OpenAPI specification may use: all allows any reference, local allows references to
+the classpath and the file system only, and none allows only references inside the document. A reference the option does
+not allow fails the start. Default value: all
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -15121,7 +15232,7 @@ a parent level. Default value: off
 <![CDATA[
 Whether to skip binding on output if there is a custom HTTP error code header. This allows to build custom error
 messages that do not bind to json / xml etc, as success messages otherwise will do. This option will override what may
-be configured on a parent level. Default value: false
+be configured on a parent level. Default value: true
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -15504,6 +15615,7 @@ An example value of this response header.
         <xs:element ref="tns:univocityFixed"/>
         <xs:element ref="tns:univocityTsv"/>
         <xs:element ref="tns:xmlSecurity"/>
+        <xs:element ref="tns:xsdJson"/>
         <xs:element ref="tns:yaml"/>
         <xs:element ref="tns:zipDeflater"/>
         <xs:element ref="tns:zipFile"/>
@@ -15767,6 +15879,17 @@ Whether to validate the bean has the configured method. Default value: true
   <xs:complexType abstract="true" name="namespaceAwareExpression">
     <xs:simpleContent>
       <xs:extension base="tns:singleInputTypedExpressionDefinition">
+        <xs:attribute name="namespaceMappings" type="xs:string">
+          <xs:annotation>
+            <xs:documentation xml:lang="en">
+<![CDATA[
+The XML Namespaces of prefix to uri mappings in one string, such as p1=uri1,p2=uri2. The mappings are separated by
+commas or new lines, and the prefix and the uri by the first =. This allows to configure several namespaces from one
+property placeholder.
+]]>
+            </xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
         <xs:attribute name="namespacesRef" type="xs:string">
           <xs:annotation>
             <xs:documentation xml:lang="en">
@@ -15778,11 +15901,6 @@ to uri mappings.
           </xs:annotation>
         </xs:attribute>
       </xs:extension>
-    </xs:simpleContent>
-  </xs:complexType>
-  <xs:complexType name="ognlExpression">
-    <xs:simpleContent>
-      <xs:extension base="tns:typedExpressionDefinition"/>
     </xs:simpleContent>
   </xs:complexType>
   <xs:complexType name="python3Expression">
@@ -15938,22 +16056,6 @@ To skip the very first element. Default value: false
   <xs:complexType name="variableExpression">
     <xs:simpleContent>
       <xs:extension base="tns:expression"/>
-    </xs:simpleContent>
-  </xs:complexType>
-  <xs:complexType name="wasmExpression">
-    <xs:simpleContent>
-      <xs:extension base="tns:typedExpressionDefinition">
-        <xs:attribute name="module" type="xs:string">
-          <xs:annotation>
-            <xs:documentation xml:lang="en">
-<![CDATA[
-Set the module (the distributable, loadable, and executable unit of code in WebAssembly) resource that provides the
-expression function.
-]]>
-            </xs:documentation>
-          </xs:annotation>
-        </xs:attribute>
-      </xs:extension>
     </xs:simpleContent>
   </xs:complexType>
   <xs:complexType name="xmlTokenizerExpression">
@@ -16175,7 +16277,7 @@ Sets the class name to use for binding from POJO to output for the outgoing data
             <xs:documentation xml:lang="en">
 <![CDATA[
 Whether to skip binding on output if there is a custom HTTP error code header. This allows to build custom error
-messages that do not bind to json / xml etc, as success messages otherwise will do. Default value: false
+messages that do not bind to json / xml etc, as success messages otherwise will do. Default value: true
 ]]>
             </xs:documentation>
           </xs:annotation>
@@ -16360,6 +16462,7 @@ matches. If you specify just 'json', it matches all json destination types.
             <xs:element ref="tns:univocityFixed"/>
             <xs:element ref="tns:univocityTsv"/>
             <xs:element ref="tns:xmlSecurity"/>
+            <xs:element ref="tns:xsdJson"/>
             <xs:element ref="tns:yaml"/>
             <xs:element ref="tns:zipDeflater"/>
             <xs:element ref="tns:zipFile"/>
@@ -16510,7 +16613,6 @@ URI of the Endpoint used for validation.
           <xs:element ref="tns:language"/>
           <xs:element ref="tns:method"/>
           <xs:element ref="tns:mvel"/>
-          <xs:element ref="tns:ognl"/>
           <xs:element ref="tns:python3"/>
           <xs:element ref="tns:python"/>
           <xs:element ref="tns:quickjs"/>
@@ -16519,7 +16621,6 @@ URI of the Endpoint used for validation.
           <xs:element ref="tns:spel"/>
           <xs:element ref="tns:tokenize"/>
           <xs:element ref="tns:variable"/>
-          <xs:element ref="tns:wasm"/>
           <xs:element ref="tns:xtokenize"/>
           <xs:element ref="tns:xpath"/>
           <xs:element ref="tns:xquery"/>
