@@ -474,6 +474,14 @@
 			"returnCollection" : false,
 			"arguments" : [ ]
 		},
+		"canonicalXml(exp,mode)" : {
+			"name" : "canonicalXml(exp,mode)",
+			"displayName" : "Canonical XML",
+			"description" : "Canonicalizes the message body (or expression) as XML (W3C Canonical XML, without comments), so two XML documents that differ only in formatting (attribute order, quotes, empty element tags, namespace declarations) give the same value. The XML declaration and comments are removed. The mode is exclusive (default) or inclusive. XML with a DOCTYPE declaration is rejected, and a value that is not well-formed XML fails the evaluation.",
+			"returnType" : "String",
+			"returnCollection" : false,
+			"arguments" : [ ]
+		},
 		"capitalize(exp)" : {
 			"name" : "capitalize(exp)",
 			"displayName" : "Capitalize String Values",
@@ -503,6 +511,14 @@
 			"displayName" : "Group Message Body into Sub Lists",
 			"description" : "The collate function iterates the message body and groups the data into sub lists of specified size. This can be used with the Splitter EIP to split a message body and group/batch the split sub message into a group of N sub lists.",
 			"returnType" : "java.util.Iterator",
+			"returnCollection" : false,
+			"arguments" : [ ]
+		},
+		"compact(exp)" : {
+			"name" : "compact(exp)",
+			"displayName" : "Compact",
+			"description" : "Converts the message body (or expression) to a String, and removes the whitespace between the elements of XML, or the tokens of JSON, so the value is on a single line (the inverse of pretty). Text with other characters than whitespace, and JSON strings, are kept as they are. A value that is not XML or JSON, or not well-formed, is returned as-is.",
+			"returnType" : "String",
 			"returnCollection" : false,
 			"arguments" : [ ]
 		},
@@ -774,6 +790,22 @@
 			"name" : "isNumeric(exp)",
 			"displayName" : "Is Numeric Value",
 			"description" : "Whether the message body (or expression) is numeric value (0..9). For more advanced checks use the `regex` operator.",
+			"returnType" : "boolean",
+			"returnCollection" : false,
+			"arguments" : [ ]
+		},
+		"isValidJson(exp)" : {
+			"name" : "isValidJson(exp)",
+			"displayName" : "Is Valid JSON",
+			"description" : "Whether the message body (or expression) is valid JSON (RFC 8259): an object, an array, or a single string, number, true, false or null.",
+			"returnType" : "boolean",
+			"returnCollection" : false,
+			"arguments" : [ ]
+		},
+		"isValidXml(exp)" : {
+			"name" : "isValidXml(exp)",
+			"displayName" : "Is Valid XML",
+			"description" : "Whether the message body (or expression) is well-formed XML. XML with a DOCTYPE declaration is not accepted (returns false), as DTDs and entities are not allowed.",
 			"returnType" : "boolean",
 			"returnCollection" : false,
 			"arguments" : [ ]
@@ -1178,6 +1210,30 @@
 			"returnCollection" : false,
 			"arguments" : [ ]
 		},
+		"stripXmlComments(exp)" : {
+			"name" : "stripXmlComments(exp)",
+			"displayName" : "Strip XML Comments",
+			"description" : "Removes the comments from the message body (or expression) as XML. A value that is not well-formed XML is returned as-is. XML with a DOCTYPE declaration is not accepted.",
+			"returnType" : "String",
+			"returnCollection" : false,
+			"arguments" : [ ]
+		},
+		"stripXmlDeclaration(exp)" : {
+			"name" : "stripXmlDeclaration(exp)",
+			"displayName" : "Strip XML Declaration",
+			"description" : "Removes the XML declaration (<?xml version=\"1.0\"?>) from the message body (or expression), and the whitespace after it. The rest of the value is kept exactly as it is.",
+			"returnType" : "String",
+			"returnCollection" : false,
+			"arguments" : [ ]
+		},
+		"stripXmlNamespaces(exp)" : {
+			"name" : "stripXmlNamespaces(exp)",
+			"displayName" : "Strip XML Namespaces",
+			"description" : "Removes the namespace declarations (xmlns and xmlns:prefix) and the namespace prefixes of elements and attributes from the message body (or expression) as XML, so XPath can be used without local-name(). Attributes in the xml: namespace such as xml:lang are kept, and prefixes in attribute values or text are not changed. A value that is not well-formed XML is returned as-is. XML with a DOCTYPE declaration is not accepted.",
+			"returnType" : "String",
+			"returnCollection" : false,
+			"arguments" : [ ]
+		},
 		"substring(head,tail)" : {
 			"name" : "substring(head,tail)",
 			"displayName" : "Substring",
@@ -1269,7 +1325,7 @@
 		"toPrettyJson(exp)" : {
 			"name" : "toPrettyJson(exp)",
 			"displayName" : "To Pretty JSon",
-			"description" : "Converts the expression to JSon String representation.",
+			"description" : "Converts the expression to pretty printed JSon String representation.",
 			"returnType" : "String",
 			"returnCollection" : false,
 			"arguments" : [ ]
@@ -1277,7 +1333,7 @@
 		"toPrettyJsonBody" : {
 			"name" : "toPrettyJsonBody",
 			"displayName" : "To Pretty JSon Body",
-			"description" : "Converts the body to JSon String representation.",
+			"description" : "Converts the body to pretty printed JSon String representation.",
 			"returnType" : "String",
 			"returnCollection" : false,
 			"arguments" : [ ]
@@ -1295,6 +1351,14 @@
 			"displayName" : "Java Field Value",
 			"description" : "To refer to a type or field by its classname. To refer to a field, you can append .FIELD_NAME. For example, you can refer to the constant field from Exchange as: `org.apache.camel.Exchange.FILE_NAME`",
 			"returnType" : "Object",
+			"returnCollection" : false,
+			"arguments" : [ ]
+		},
+		"unescape(kind,exp)" : {
+			"name" : "unescape(kind,exp)",
+			"displayName" : "Unescape Special Characters",
+			"description" : "Unescapes the message body (or expression): the inverse of escape. The kind is one of: html, xml, json, js, sql, url. For html and xml the five predefined entities and numeric character references are decoded; other named entities are kept. A sequence that is not a valid escape is kept as it is.",
+			"returnType" : "String",
 			"returnCollection" : false,
 			"arguments" : [ ]
 		},
