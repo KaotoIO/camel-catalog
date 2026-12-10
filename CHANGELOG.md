@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 0.10.21 (2026-12-10)
+
+### Bug Fixes
+
+* **deps:** manage Jackson versions through jackson-bom ([73ff448](https://github.com/KaotoIO/camel-catalog/commit/73ff4483beed55c370db2342ae0dbac81745c262))
+
 ## 0.10.20 (2026-12-10)
 
 **Note:** Version bump only for package @kaoto/camel-catalog
