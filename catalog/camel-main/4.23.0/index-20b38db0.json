@@ -1,30 +1,30 @@
 {
-	"name" : "Camel Spring Boot 4.24.0",
-	"version" : "4.24.0",
-	"executorVersion" : "4.24.0",
+	"name" : "Camel Main 4.23.0",
+	"version" : "4.23.0",
+	"executorVersion" : "4.23.0",
 	"cliVersion" : "4.22.2",
-	"camelCatalogVersion" : "4.24.0",
-	"runtimeProviderVersion" : "4.24.0",
-	"frameworkVersion" : "4.2.0",
-	"runtime" : "SpringBoot",
+	"camelCatalogVersion" : "4.23.0",
+	"runtimeProviderVersion" : null,
+	"frameworkVersion" : null,
+	"runtime" : "Main",
 	"catalogs" : {
 		"components" : {
 			"name" : "components",
 			"description" : "Aggregated Camel catalog for components",
-			"version" : "4.24.0",
-			"file" : "camel-catalog-aggregate-components-70aad165.json"
+			"version" : "4.23.0",
+			"file" : "camel-catalog-aggregate-components-da4fd04.json"
 		},
 		"entities" : {
 			"name" : "entities",
 			"description" : "Aggregated Camel catalog for entities",
-			"version" : "4.24.0",
-			"file" : "camel-catalog-aggregate-entities-8404f32b.json"
+			"version" : "4.23.0",
+			"file" : "camel-catalog-aggregate-entities-137bd521.json"
 		},
 		"functions" : {
 			"name" : "functions",
 			"description" : "Aggregated Camel catalog for functions",
-			"version" : "4.24.0",
-			"file" : "camel-catalog-aggregate-functions-9ad142a7.json"
+			"version" : "4.23.0",
+			"file" : "camel-catalog-aggregate-functions-dcd7462b.json"
 		},
 		"kameletBoundaries" : {
 			"name" : "kameletBoundaries",
@@ -41,20 +41,20 @@
 		"languages" : {
 			"name" : "languages",
 			"description" : "Aggregated Camel catalog for languages",
-			"version" : "4.24.0",
-			"file" : "camel-catalog-aggregate-languages-891cf78e.json"
+			"version" : "4.23.0",
+			"file" : "camel-catalog-aggregate-languages-dfb13440.json"
 		},
 		"models" : {
 			"name" : "models",
 			"description" : "Aggregated Camel catalog for models",
-			"version" : "4.24.0",
-			"file" : "camel-catalog-aggregate-models-144b6bfa.json"
+			"version" : "4.23.0",
+			"file" : "camel-catalog-aggregate-models-172f1fea.json"
 		},
 		"patterns" : {
 			"name" : "patterns",
 			"description" : "Aggregated Camel catalog for patterns",
-			"version" : "4.24.0",
-			"file" : "camel-catalog-aggregate-patterns-515cc46c.json"
+			"version" : "4.23.0",
+			"file" : "camel-catalog-aggregate-patterns-e1a9e646.json"
 		}
 	},
 	"schemas" : {
@@ -85,14 +85,14 @@
 		"camel-xml-io" : {
 			"name" : "camel-xml-io",
 			"description" : "Camel XSD schema for camel-xml-io",
-			"version" : "4.24.0",
-			"file" : "camel-xml-io-81dbc37f.xsd"
+			"version" : "4.23.0",
+			"file" : "camel-xml-io-ac777f17.xsd"
 		},
 		"camelYamlDsl" : {
 			"name" : "camelYamlDsl",
 			"description" : "Camel YAML DSL JSON schema",
-			"version" : "4.24.0",
-			"file" : "camelYamlDsl-713b0abf.json"
+			"version" : "4.23.0",
+			"file" : "camelYamlDsl-64b32fcf.json"
 		}
 	}
 }
