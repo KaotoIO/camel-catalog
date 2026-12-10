@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 0.10.18 (2026-12-10)
+
+### Reverts
+
+* bump the latest Camel catalogs to 4.24.0 ([00d5a55](https://github.com/KaotoIO/camel-catalog/commit/00d5a550c043b04b8c8073942035014db6f6bace)), closes [#228](https://github.com/KaotoIO/camel-catalog/issues/228)
+
 ## 0.10.17 (2026-12-08)
 
 **Note:** Version bump only for package @kaoto/camel-catalog
