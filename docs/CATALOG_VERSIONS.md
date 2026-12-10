@@ -40,7 +40,7 @@ read at each hop so any value can be verified by hand.
 ```
  STEP 1 — INPUT (configured in index.js)
  ┌───────────────────────────────────────────────────────────┐
- │ Quarkus platform version              e.g. 3.35.4         │
+ │ Quarkus platform version              e.g. 3.40.1         │
  │ (what `camel run --quarkus-version` takes)                │
  │                                                            │
  │ groupId   io.quarkus.platform                             │
@@ -54,7 +54,7 @@ read at each hop so any value can be verified by hand.
                              ▼
  STEP 2 — DERIVED (provider)
  ┌───────────────────────────────────────────────────────────┐
- │ camel-quarkus version                 e.g. 3.35.0         │
+ │ camel-quarkus version                 e.g. 3.40.0         │
  │ ("runtime provider")                                      │
  │                                                            │
  │ groupId   org.apache.camel.quarkus                        │
@@ -69,7 +69,7 @@ read at each hop so any value can be verified by hand.
                              ▼
  STEP 3 — DERIVED (final)
  ┌───────────────────────────────────────────────────────────┐
- │ Apache Camel version                  e.g. 4.20.0         │
+ │ Apache Camel version                  e.g. 4.22.1         │
  │ (catalog.getCatalogVersion())                             │
  │                                                            │
  │ groupId   org.apache.camel                                │
@@ -78,7 +78,7 @@ read at each hop so any value can be verified by hand.
 ```
 
 There is a **fourth** number you may run into that this project does *not* track: the
-actual Quarkus core/framework version (`io.quarkus:quarkus-bom`, e.g. `3.35.3`), shown as
+actual Quarkus core/framework version (`io.quarkus:quarkus-bom`, e.g. `3.40.1`), shown as
 the separate `QUARKUS` column in `camel version list --runtime=quarkus`. It is irrelevant
 here — the generator only reads Camel/camel-quarkus metadata, never actual Quarkus
 framework classes — so it is intentionally absent from the mapping table below.
@@ -99,16 +99,16 @@ The generator loads this transitive dependency, but uses version-aware resource 
 (`KaotoMavenVersionManager.getResourceAsStream`) that only loads resources whose URL path
 contains the requested version. This means:
 
-Example using the productized `3.33.1.redhat-00006` row from the mapping table below —
-note this walks through the **provider** (`3.33.0.redhat-00007`) and **Apache Camel**
-(`4.18.1.redhat-00020`) versions *derived from* that platform version, not the platform
+Example using the productized `3.33.4.redhat-00003` row from the mapping table below —
+note this walks through the **provider** (`3.33.0.redhat-00011`) and **Apache Camel**
+(`4.18.4.redhat-00007`) versions *derived from* that platform version, not the platform
 version itself:
 
-- Requesting `camel-quarkus-yaml-dsl:3.33.0.redhat-00007` (the provider version) downloads both:
-  - `camel-quarkus-yaml-dsl-3.33.0.redhat-00007.jar` (no schema)
-  - `camel-yaml-dsl-4.18.1.redhat-00020.jar` (has schema) — transitive dependency
-- But the version filter looks for `3.33.0.redhat-00007` in the resource URL
-- The schema is in a JAR with `4.18.1.redhat-00020` in its path → **filtered out**
+- Requesting `camel-quarkus-yaml-dsl:3.33.0.redhat-00011` (the provider version) downloads both:
+  - `camel-quarkus-yaml-dsl-3.33.0.redhat-00011.jar` (no schema)
+  - `camel-yaml-dsl-4.18.4.redhat-00007.jar` (has schema) — transitive dependency
+- But the version filter looks for `3.33.0.redhat-00011` in the resource URL
+- The schema is in a JAR with `4.18.4.redhat-00007` in its path → **filtered out**
 
 To work around this, `CamelCatalogVersionLoader.getYamlDslMavenCoordinates()` uses the
 _resolved Apache Camel version_ (from `ResolvedVersions.camelCatalogVersion()`) to load
@@ -120,26 +120,26 @@ The mappings below were verified against the registries:
 | Platform version (input) — `quarkus-camel-bom` | camel-quarkus (provider) — `camel-quarkus-catalog` | Apache Camel — `camel-yaml-dsl` / `camel-catalog` |
 |--------------------------------------------------|-------------------------------------------------------|------------------------------------------------------|
 | **Registry** — [community](https://repo1.maven.org/maven2/io/quarkus/platform/quarkus-camel-bom/) · [Red Hat GA](https://maven.repository.redhat.com/ga/com/redhat/quarkus/platform/quarkus-camel-bom/) | **Registry** — [community](https://repo1.maven.org/maven2/org/apache/camel/quarkus/camel-quarkus-catalog/) · [Red Hat GA](https://maven.repository.redhat.com/ga/org/apache/camel/quarkus/camel-quarkus-catalog/) | **Registry** — [community](https://repo1.maven.org/maven2/org/apache/camel/camel-yaml-dsl/) · [Red Hat GA](https://maven.repository.redhat.com/ga/org/apache/camel/camel-yaml-dsl/) |
-| `3.35.4`                                        | `3.35.0`                                              | `4.20.0`                                              |
-| `3.33.2`                                        | `3.33.1`                                              | `4.18.2`                                              |
-| `3.27.4`                                        | `3.27.4`                                              | `4.14.7`                                              |
-| `3.20.6.1`                                      | `3.20.4`                                              | `4.10.8`                                              |
+| `3.40.1`                                        | `3.40.0`                                              | `4.22.1`                                              |
+| `3.33.4`                                        | `3.33.3`                                              | `4.18.4`                                              |
+| `3.27.5`                                        | `3.27.5`                                              | `4.14.8`                                              |
+| `3.20.6`                                        | `3.20.4`                                              | `4.10.8`                                              |
 | `3.40.1.redhat-00004`                           | `3.40.0.redhat-00003`                                 | `4.22.1.redhat-00008`                                 |
-| `3.33.1.redhat-00006`                           | `3.33.0.redhat-00007`                                 | `4.18.1.redhat-00020`                                 |
+| `3.33.4.redhat-00003`                           | `3.33.0.redhat-00011`                                 | `4.18.4.redhat-00007`                                 |
 | `3.27.3.redhat-00003`                           | `3.27.1.redhat-00004`                                 | `4.14.2.redhat-00020`                                 |
 | `3.20.6.redhat-00004`                           | `3.20.0.redhat-00011`                                 | `4.10.3.redhat-00034`                                 |
 
 To re-verify a row, open that platform's `quarkus-camel-bom` POM inside the matching
 registry directory listed below and read the managed
 `org.apache.camel.quarkus:camel-quarkus-catalog` version — e.g.
-<https://repo1.maven.org/maven2/io/quarkus/platform/quarkus-camel-bom/3.35.4/quarkus-camel-bom-3.35.4.pom>.
+<https://repo1.maven.org/maven2/io/quarkus/platform/quarkus-camel-bom/3.40.1/quarkus-camel-bom-3.40.1.pom>.
 
-**Verification links for YAML DSL resolution** (matching the `3.33.0.redhat-00007` /
-`4.18.1.redhat-00020` example above; the Red Hat GA repo requires no authentication for GET
+**Verification links for YAML DSL resolution** (matching the `3.33.0.redhat-00011` /
+`4.18.4.redhat-00007` example above; the Red Hat GA repo requires no authentication for GET
 requests):
-- Quarkus YAML DSL POM (shows transitive dependency): <https://maven.repository.redhat.com/ga/org/apache/camel/quarkus/camel-quarkus-yaml-dsl/3.33.0.redhat-00007/camel-quarkus-yaml-dsl-3.33.0.redhat-00007.pom>
-- Quarkus YAML DSL JAR (no schema inside): <https://maven.repository.redhat.com/ga/org/apache/camel/quarkus/camel-quarkus-yaml-dsl/3.33.0.redhat-00007/camel-quarkus-yaml-dsl-3.33.0.redhat-00007.jar>
-- Core Camel YAML DSL JAR (schema is here): <https://maven.repository.redhat.com/ga/org/apache/camel/camel-yaml-dsl/4.18.1.redhat-00020/camel-yaml-dsl-4.18.1.redhat-00020.jar>
+- Quarkus YAML DSL POM (shows transitive dependency): <https://maven.repository.redhat.com/ga/org/apache/camel/quarkus/camel-quarkus-yaml-dsl/3.33.0.redhat-00011/camel-quarkus-yaml-dsl-3.33.0.redhat-00011.pom>
+- Quarkus YAML DSL JAR (no schema inside): <https://maven.repository.redhat.com/ga/org/apache/camel/quarkus/camel-quarkus-yaml-dsl/3.33.0.redhat-00011/camel-quarkus-yaml-dsl-3.33.0.redhat-00011.jar>
+- Core Camel YAML DSL JAR (schema is here): <https://maven.repository.redhat.com/ga/org/apache/camel/camel-yaml-dsl/4.18.4.redhat-00007/camel-yaml-dsl-4.18.4.redhat-00007.jar>
 
 ## Listing available versions
 
