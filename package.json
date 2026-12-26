@@ -1,6 +1,6 @@
 {
   "name": "@kaoto/camel-catalog",
-  "version": "0.10.22",
+  "version": "0.10.23",
   "type": "commonjs",
   "description": "Camel Catalog and schemas for Kaoto",
   "repository": "https://github.com/KaotoIO/camel-catalog",
